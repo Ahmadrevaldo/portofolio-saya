@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Revaldo — Informatics Student | Web, Smart Contract & 3D/AR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0F141A;
+      --bg-card: #161E27;
+      --bg-elevated: #1D2733;
+      --border-subtle: #24303D;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --container-max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--container-max));
+      margin-inline: auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 20, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #07131A;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 58ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-visual {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Sections */
+    section {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
+      max-width: 62ch;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-thumb {
+      aspect-ratio: 16 / 9;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 0.24rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent);
+    }
+
+    .skill-box ul {
+      list-style: none;
+      display: grid;
+      gap: 0.42rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* About & Contact */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.75rem 0;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">revaldo<span>.dev</span></a>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#projects">Proyek</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact" class="btn btn-secondary">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" style="border-top: none;">
+      <div>
+        <span class="eyebrow mono">Informatics Student · Web, Smart Contract &amp; 3D/AR</span>
+        <h1>Ahmad Revaldo</h1>
+        <p class="hero-sub">
+          Mahasiswa Informatika Universitas Nahdlatul Ulama Yogyakarta yang membangun aplikasi web
+          <em>full-stack</em>, <em>smart contract</em> Solidity, serta aset dan konsep interaktif 3D/AR.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/hero_preview.jpg.jpeg" alt="Visual utama portofolio Ahmad Revaldo" />
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <div class="section-head">
+        <div class="section-label mono">Featured Work</div>
+        <h2>Proyek Pilihan</h2>
+        <p class="section-desc">
+          Kumpulan proyek web, keamanan kontrak pintar/kriptografi, konsep AR &amp; game, serta pemodelan 3D.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/hematkost_ai.jpg.jpeg" alt="Tampilan aplikasi web HematKost AI" />
+          </div>
+          <div class="card-body">
+            <h3>HematKost AI</h3>
+            <p>
+              Aplikasi web <em>full-stack</em> responsif dengan fitur CRUD dan integrasi RESTful API untuk
+              membantu pengelolaan kebutuhan dan pengeluaran harian secara praktis.
+            </p>
+            <div class="tags mono">
+              <span class="tag">Full-Stack Web</span>
+              <span class="tag">CRUD</span>
+              <span class="tag">RESTful API</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/danaabadi_unu.jpg.jpeg" alt="Implementasi dan audit smart contract DanaAbadiUNU.sol" />
+          </div>
+          <div class="card-body">
+            <h3>DanaAbadiUNU.sol</h3>
+            <p>
+              Implementasi dan audit <em>smart contract</em> Solidity dengan pola <em>Check-Effects-Interactions</em>
+              serta simulasi pembuktian SHA-256 <em>Merkle Tree</em> dan <em>avalanche effect</em> di Python.
+            </p>
+            <div class="tags mono">
+              <span class="tag">Solidity</span>
+              <span class="tag">Remix IDE</span>
+              <span class="tag">Python · SHA-256</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/prambanan_ar.jpg.jpeg" alt="Konsep edukasi Augmented Reality Candi Prambanan" />
+          </div>
+          <div class="card-body">
+            <h3>Prambanan AR</h3>
+            <p>
+              Perancangan konsep edukasi <em>Augmented Reality</em> Candi Prambanan untuk menghadirkan pengalaman
+              belajar sejarah yang lebih interaktif.
+            </p>
+            <div class="tags mono">
+              <span class="tag">AR Concept</span>
+              <span class="tag">Interactive Media</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/behind_the_door.jpg.jpeg" alt="Konsep game survival horror BEHIND THE DOOR" />
+          </div>
+          <div class="card-body">
+            <h3>BEHIND THE DOOR</h3>
+            <p>
+              Konsep <em>game survival horror</em> 3D orang pertama yang dirancang dengan
+              <em>Game Design Document</em> (GDD) dan <em>Art Design Document</em> (ADD).
+            </p>
+            <div class="tags mono">
+              <span class="tag">Game Concept</span>
+              <span class="tag">GDD &amp; ADD</span>
+              <span class="tag">3D</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="assets/blender_3D.jpg.jpeg" alt="Karya pemodelan dan rigging 3D di Blender 5.2.2 LTS" />
+          </div>
+          <div class="card-body">
+            <h3>3D Character &amp; Rigging (Blender)</h3>
+            <p>
+              Pemodelan karakter dan aset 3D di Blender 5.2.2 LTS—termasuk studi karakter seperti Upin/Ipin—lengkap
+              dengan <em>texturing</em>, <em>rigging</em>, dan animasi.
+            </p>
+            <div class="tags mono">
+              <span class="tag">Blender 5.2.2 LTS</span>
+              <span class="tag">Rigging</span>
+              <span class="tag">3D Modeling</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="container">
+      <div class="section-head">
+        <div class="section-label mono">Capabilities</div>
+        <h2>Stack &amp; Tools</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Web &amp; Backend</h3>
+          <ul>
+            <li>RESTful API &amp; Web Full-Stack</li>
+            <li>PostgreSQL &amp; Supabase</li>
+            <li>Git, GitHub &amp; Vercel</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Blockchain &amp; Scripting</h3>
+          <ul>
+            <li>Solidity &amp; Smart Contract Audit Basics</li>
+            <li>Remix IDE</li>
+            <li>Python (Simulasi &amp; Kriptografi Dasar)</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>3D, AR &amp; Visual</h3>
+          <ul>
+            <li>Blender 5.2.2 LTS (Modeling, Rigging, Anim)</li>
+            <li>Konsep AR &amp; Game Design (GDD / ADD)</li>
+            <li>Canva, CapCut &amp; Adobe Express</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-label mono">About</div>
+          <h2>Tentang Saya</h2>
+          <p class="section-desc">
+            Mahasiswa program studi Informatika, Fakultas Teknik Informasi, Universitas Nahdlatul Ulama
+            Yogyakarta. Terbiasa mengembangkan aplikasi web berbasis RESTful API dan basis data relasional,
+            menguji keamanan dasar kontrak pintar, serta merancang aset visual dan konsep interaktif 3D/AR.
+          </p>
+        </div>
+        <div id="contact" class="contact-box">
+          <h3>Kontak &amp; Tautan</h3>
+          <p class="section-desc" style="margin-top: 0;">
+            Terbuka untuk kolaborasi proyek web, riset/tugas kreatif, maupun peluang magang.
+          </p>
+          <div class="contact-links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a>
+            <a href="mailto:emailkamu@contoh.com" class="btn btn-secondary">Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Ahmad Revaldo · Dibangun dengan HTML &amp; CSS responsif
+    </div>
+  </footer>
+</body>
+</html>
